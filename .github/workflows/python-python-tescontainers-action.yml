@@ -1,0 +1,39 @@
+name: Deploy Docker Services
+run-name: Deploy Docker Services
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test_and_deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.ref || github.ref_name }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4.0.0
+        with:
+          python-version: "3.10"
+
+      - name: Install uv
+        run: |
+          pip install uv
+
+        # Only when running locally with `act`
+      - name: Configure Testcontainers for act
+        run: |
+          if [ -n "${ACT:-}" ]; then
+            echo "TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal" >> "$GITHUB_ENV"
+            echo "TESTCONTAINERS_RYUK_PRIVILEGED=true" >> "$GITHUB_ENV"
+          fi
+      - run: ls -la 
+      - name: Test with pytest
+        run: |
+          uv venv .venv
+          . .venv/bin/activate
+          pytest .
+        working-directory: ./testing_with_containers_in_github_cicd_workflows

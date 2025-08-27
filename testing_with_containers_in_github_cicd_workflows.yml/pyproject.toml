@@ -1,0 +1,12 @@
+[project]
+name = "testing-with-containers-in-github-cicd-workflows"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=8.4.1",
+    "sqlalchemy>=2.0.43",
+    "testcontainers[postgres]>=4.12.0",
+    "psycopg[binary]>=3.2.0",
+]
