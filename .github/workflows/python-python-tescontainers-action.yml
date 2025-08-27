@@ -1,11 +1,11 @@
-name: Deploy Docker Services
-run-name: Deploy Docker Services
+name: Test with pytest and Testcontainers
+run-name: Test with pytest and Testcontainers
 
 on:
   workflow_dispatch:
 
 jobs:
-  test_and_deploy:
+  test_with_pytest_and_testcontainers:
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.ref || github.ref_name }}
@@ -17,7 +17,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4.0.0
         with:
-          python-version: "3.10"
+          python-version: "3.12"
 
       - name: Install uv
         run: |
@@ -30,10 +30,10 @@ jobs:
             echo "TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal" >> "$GITHUB_ENV"
             echo "TESTCONTAINERS_RYUK_PRIVILEGED=true" >> "$GITHUB_ENV"
           fi
-      - run: ls -la 
+      - run: ls -la
       - name: Test with pytest
         run: |
-          uv venv .venv
-          . .venv/bin/activate
+          uv sync
+          source .venv/bin/activate
           pytest .
         working-directory: ./testing_with_containers_in_github_cicd_workflows
