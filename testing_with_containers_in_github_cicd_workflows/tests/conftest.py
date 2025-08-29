@@ -9,7 +9,7 @@ def postgres_container():
     """
     Setup PostgreSQL container for the entire test session using context manager.
     """
-    with PostgresContainer("postgres:16.4", driver="psycopg") as postgres:
+    with PostgresContainer("postgres", driver="psycopg") as postgres:
         # Set environment variables for database connection
         os.environ["DB_HOST"] = postgres.get_container_host_ip()
         os.environ["DB_PORT"] = str(postgres.get_exposed_port(5432))
