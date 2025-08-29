@@ -1,0 +1,12 @@
+name: Do Nothing
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  do_nothing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Do nothing
+        run: echo "This workflow does nothing."
